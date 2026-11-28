@@ -1,0 +1,29 @@
+project_name: MotifForge
+slug: motifforge
+event: qwen-local-hackathon-2026
+members:
+- name: Maaz
+  github: Maaz-319
+- name: Ahmad
+  github: Ahmad-Rzx
+- name: Waleed
+  github: waleeedxd
+one_liner: Text brief to clean, editable SVG motifs for textile printing, on a CPU laptop.
+base_model: Qwen3 1.7B (Apache-2.0)
+training_tool: unsloth
+training_platform: kaggle
+method: qlora
+dataset:
+  description: 1,000 cleaned SVG-Stack captioned rows (credit StarVector) plus 1,200 original code-generated shape and color rows.
+  size: 2200
+  link: https://huggingface.co/datasets/JackertheHacker/svg-stack-qwen-captioned-subset
+model_link: https://huggingface.co/maaz-319/motifforge-qwen3-1.7b
+quantization: Q4_K_M
+runtime: ollama
+hardware_tested: Lenovo ThinkBook 14 G6, 16 GB DDR5, Ubuntu, CPU only
+demo_video: https://youtu.be/9ARuUyWzKNY
+repo_link: https://github.com/Maaz-319/finetune-anywhere
+before_after:
+  prompt: A target motif of four concentric rings in plum and blush on a warm white background, minimal line art.
+  base_output: White rings on a white page (invisible) plus four identical plum triangles stacked in the center.
+  finetuned_output: <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFF3D6"/><circle cx="32" cy="32" r="10" fill="none" stroke="#6A2C70" stroke-width="6"/><circle cx="32" cy="32" r="22" fill="none" stroke="#6A2C70" stroke-width="6"/><circle cx="32" cy="32" r="34" fill="none" stroke="#6A2C70" stroke-width="6"/><circle cx="32" cy="32" r="46" fill="none" stroke="#6A2C70" stroke-width="6"/></svg>
