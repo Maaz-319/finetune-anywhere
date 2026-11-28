@@ -14,13 +14,18 @@ def run(prompt, size, temperature, model, base_url, max_new_tokens):
     if not prompt.strip():
         return None, "", None, "Enter a description first."
     try:
-        text, seconds, _ = chat(
+        text, seconds, payload = chat(
             base_url, model, prompt, max_new_tokens=max_new_tokens, temperature=temperature
         )
     except RuntimeError as exc:
         return None, "", None, str(exc)
     svg = extract_svg(text)
     status = f"Generated in {seconds:.1f}s."
+    if not svg and payload.get("done_reason") == "length":
+        return None, text, None, status + (
+            f" Reached the {max_new_tokens} token limit before </svg>."
+            " Try a shorter brief or a temperature of 0.2."
+        )
     if not svg:
         return None, text, None, status + " No SVG found in the reply."
     ok, reason = validate_svg(svg)
